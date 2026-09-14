@@ -29,7 +29,7 @@ My first choice was gitea. I install it, but after a few research I found it it 
 
 It has the same functionnality so perfect for me.
 
-![[homelab-forgejo-architecture.excalidraw]]
+VOIR EXCALIDRAW
 
 I installed CNPG on my cluster previously so I set up a postgresql database for my forgejo instances.
 

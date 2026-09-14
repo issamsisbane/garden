@@ -6,20 +6,20 @@ Designed for modern microservices, it provides network security through extended
 
 Pod-to-pod encryption is one of its standout features.
 
-![[Kubernetes_-_CKS-20.png|206]]
-![[Kubernetes_-_CKS-21.png|198]]
+![[Kubernetes_-_CKS-20.png]]
+![[Kubernetes_-_CKS-21.png]]
 
-![[Kubernetes_-_CKS-22.png|268]]
+![[Kubernetes_-_CKS-22.png]]
 
 ## Architecture
 
 Cillium use eBPF technology which operates directly in the linux kernel.
 Cillium controls how pods communicate with each other within the cluster.
 
-![[Kubernetes_-_CKS-23.png|327]]
+![[Kubernetes_-_CKS-23.png]]
 
-![[Kubernetes_-_CKS-24.png|326]]
-![[Kubernetes_-_CKS-25.png|327]]
+![[Kubernetes_-_CKS-24.png]]
+![[Kubernetes_-_CKS-25.png]]
 
 We can follow the documentation. The cillium cli does everything for us. Configuring the cni and install cillium through helm.
 
