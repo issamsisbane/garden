@@ -12,13 +12,22 @@ imageNameKey: Kubernetes_-_CKS
   - [Secure Hosts](#secure-hosts)
   - [Secure Kubernetes](#secure-kubernetes)
   - [Securing the kubelet](#securing-the-kubelet)
+    - [Authentication](#authentication)
+    - [Authorization](#authorization)
   - [Kubectl Proxy \& Portforward](#kubectl-proxy--portforward)
   - [Verify Binary before deploying](#verify-binary-before-deploying)
   - [Docker](#docker)
   - [Securing Node Metadata](#securing-node-metadata)
+    - [Why securing ?](#why-securing-)
+    - [How to secure ?](#how-to-secure-)
+    - [Netpols](#netpols)
+    - [RBAC](#rbac)
+    - [Auditing](#auditing)
   - [TLS Encryption Cypher](#tls-encryption-cypher)
 - [System Hardening](#system-hardening)
   - [Reducting the Attack Surface](#reducting-the-attack-surface)
+    - [Limit Node Access](#limit-node-access)
+    - [RBAC Access](#rbac-access)
   - [SSH Hardening](#ssh-hardening)
   - [Sudo](#sudo)
   - [Installing Only the required packages](#installing-only-the-required-packages)
@@ -26,7 +35,11 @@ imageNameKey: Kubernetes_-_CKS
   - [Identify and disable Open Ports](#identify-and-disable-open-ports)
   - [Restricting Network Access](#restricting-network-access)
   - [Linux Sys Calls](#linux-sys-calls)
+    - [Aquasec Tracee](#aquasec-tracee)
+    - [Restrict Syscalls with seccomp](#restrict-syscalls-with-seccomp)
+    - [SECCOMP in Kubernetes](#seccomp-in-kubernetes)
   - [App Armor](#app-armor)
+    - [App Armor in Kubernetes](#app-armor-in-kubernetes)
   - [Linux Capabilities](#linux-capabilities)
 - [Minimizing Microservices Vulnerabilities](#minimizing-microservices-vulnerabilities)
   - [Security Context](#security-context)
@@ -35,10 +48,16 @@ imageNameKey: Kubernetes_-_CKS
   - [OPA - Open Policy Agent](#opa---open-policy-agent)
   - [Secrets](#secrets)
   - [Container Sandboxing](#container-sandboxing)
+    - [GVisor](#gvisor)
+    - [Kata Containers](#kata-containers)
+    - [Container Runtime](#container-runtime)
+    - [Runtime class in Kubernetes](#runtime-class-in-kubernetes)
   - [Multi-tenancy](#multi-tenancy)
   - [Quality Of Service](#quality-of-service)
   - [DNS isolation Multi-tenants](#dns-isolation-multi-tenants)
   - [Pod to Pod Encryption](#pod-to-pod-encryption)
+    - [Istio](#istio)
+    - [Cilium](#cilium)
 - [Supply Chain Security](#supply-chain-security)
   - [Kubelinter](#kubelinter)
   - [Secure Images](#secure-images)
@@ -614,11 +633,11 @@ We want to improve the isolation between container and container and between the
 
 GVisor is an additional brick between the containers and the kernel.
 
-![[Kubernetes_-_CKS-5.png|336]]
+![[Kubernetes_-_CKS-5.png]]
 
 GVisor contains 2 components.
 
-![[Kubernetes_-_CKS-6.png|238]]
+![[Kubernetes_-_CKS-6.png]]
 
 **Sentry** : 
 - Independent application level kernel dedicated for containers
@@ -655,7 +674,7 @@ Docker pull the image and run it.
 
 We can run container directly using runc but we will not have the handling of Images, Volumes and Network.
 
-![[Kubernetes_-_CKS-7.png|482]]
+![[Kubernetes_-_CKS-7.png]]
 
 runC is the default container runtime used by cri.o and podman.
 
@@ -673,7 +692,7 @@ docker run --runtime kata -d nginx
 
 Once we have gvisor installed on all our node, we need to create an Object called RuntimeClass : 
 
-![[Kubernetes_-_CKS-8.png|502]]
+![[Kubernetes_-_CKS-8.png]]
 
 The runtime name can be anything but we need to install the handler before to make it work. The Ressource will still be created even if the handler is not on the nodes but the pod creation will fail.
 
@@ -1340,7 +1359,7 @@ To add new rules or overwrite existing one, the better way is to rewrite the rul
 
 We need to reload the configuration for changes to be taken account : 
 
-![[Kubernetes_-_CKS-70.png|371]]
+![[Kubernetes_-_CKS-70.png]]
 
 **Différence avec `systemctl restart falco` :**
 
@@ -1555,8 +1574,6 @@ rules:
 
 
 ---
-
-![[Pasted image 20260825191558.png]]
 
 Tu dois voir `Seccomp: 2` (mode filter actif).
 

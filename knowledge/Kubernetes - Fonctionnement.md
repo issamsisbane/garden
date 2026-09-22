@@ -1,1 +1,1 @@
-![[kubernetes-architecture.excalidraw]]
+VOIR EXCALIDRAW
