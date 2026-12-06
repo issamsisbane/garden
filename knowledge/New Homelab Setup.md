@@ -13,8 +13,7 @@ imageNameKey: Untitled
 [[New Homelab Setup - Scheduling Error]]
 [[New Homelab Setup - Restart Everything]]
 [[New Homelab Setup - SSO]] 
-[[New Homelab Setup - Tailscale DNS Error]]
-[[New Homelab Setup - Forgejo Notes]]
+[[Tailscale - Erreur DNS sur WSL]]
 
 # Install OS
 
