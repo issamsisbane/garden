@@ -18,7 +18,7 @@
 [[Blog - Nexus HA and private registries in a cluster]]
 
 [[0 - INBOX/Kubernetes - Operators]]
-Project - Deploy an EKS Cluster
+[[Project - Deploy an EKS Cluster]]
 
 ### GitLab
 
@@ -39,4 +39,4 @@ Project - Deploy an EKS Cluster
 # Projets
 
 [[Portfolio - Traduction Pipeline]]
-Project - Deploy Umami Analytics to the Cloud
+[[Project - Deploy Umami Analytics to the Cloud]]
