@@ -1,3 +1,5 @@
+# DevPod
+
 Implementation open source de [[Dev Containers]].
 
 On utilise des providers qui permettent de lancer un container via docker ou sur kubernetes ou directement de creer une machine virtuelle dans le cloud.
@@ -33,4 +35,3 @@ On peut ajouter aussi nos dotfiles de manière globale :
 ```
 devpod context set-options -o DOTFILE_URL=git@github.com:issamsisbane/dotfile-demo.git
 ```
-

@@ -1,0 +1,31 @@
+𝗪𝗵𝗲𝗻 𝗿𝗲𝘀𝗼𝘂𝗿𝗰𝗲 𝗿𝗲𝗾𝘂𝗲𝘀𝘁𝘀 𝗯𝗿𝗶𝗻𝗴 𝘆𝗼𝘂𝗿 𝗞𝘂𝗯𝗲𝗿𝗻𝗲𝘁𝗲𝘀 𝗰𝗹𝘂𝘀𝘁𝗲𝗿 𝘁𝗼 𝗶𝘁𝘀 𝗸𝗻𝗲𝗲𝘀
+
+Last week, we hit a critical blocker on our Kubernetes dev cluster: no pod could be scheduled anymore. 
+
+The root cause? Worker nodes saturated at 99% CPU requests. 
+
+Even though the nodes had plenty of actual resources to handle the real workload.
+
+𝗧𝗵𝗲 𝗽𝗿𝗼𝗯𝗹𝗲𝗺 𝗶𝗻 𝗮 𝗻𝘂𝘁𝘀𝗵𝗲𝗹𝗹
+
+In Kubernetes, requests represent the resources guaranteed to a workload. The catch: they are set at creation time and cannot be changed on the fly. 
+
+In result, resources are reserved but rarely fully consumed, blocking any new deployment. Especially true for non production workload with little traffic.
+
+Java / Spring Boot applications were the main culprits, the deployments where configured high requests to handle startup load.
+
+𝗪𝗵𝗮𝘁 𝘄𝗲 𝗳𝗼𝘂𝗻𝗱 𝗼𝘂𝘁
+
+We tested those same applications with drastically reduced requests and everything started just fine. High reservations were simply not justified in most cases.
+
+𝗢𝘂𝗿 𝘀𝗼𝗹𝘂𝘁𝗶𝗼𝗻𝘀
+
+ • Lower requests for projects that don't actually need high reservations
+ • Explore Startup CPU Boost (since Kubernetes 1.33 with In place resources modification) at startup for Java workloads, without overloading the cluster at steady state
+ • Long term, migrate toward cloud-native frameworks like Quarkus or Spring Boot Native, which are natively more resource-efficient
+
+𝗔 𝘂𝘀𝗲𝗳𝘂𝗹 𝗿𝗲𝗺𝗶𝗻𝗱𝗲𝗿: on a non-production cluster, strict resource reservations bring little value and can do more harm than good.
+
+Have you faced similar situations ? What was your approach ?
+
+https://lnkd.in/dxNAn8tv

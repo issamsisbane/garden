@@ -1,0 +1,47 @@
+𝗔𝗿𝗴𝗼𝗖𝗗 𝗱𝗼𝗲𝘀𝗻’𝘁 𝗱𝗲𝗽𝗹𝗼𝘆 𝗛𝗲𝗹𝗺 𝗰𝗵𝗮𝗿𝘁𝘀 𝘁𝗵𝗲 𝘄𝗮𝘆 𝘆𝗼𝘂 𝗺𝗶𝗴𝗵𝘁 𝘁𝗵𝗶𝗻𝗸 🤨
+
+When using ArgoCD, deploying Helm charts feels natural. At first, you might think ArgoCD simply runs 𝘩𝘦𝘭𝘮 𝘪𝘯𝘴𝘵𝘢𝘭𝘭 on your cluster.
+
+But that’s 𝗻𝗼𝘁 what actually happens.
+
+ArgoCD does use Helm, but only to 𝗿𝗲𝗻𝗱𝗲𝗿 templates, 𝗻𝗼𝘁 to install a Helm 𝗿𝗲𝗹𝗲𝗮𝘀𝗲. 
+
+Under the hood, ArgoCD runs something equivalent to:
+
+𝘩𝘦𝘭𝘮 𝘵𝘦𝘮𝘱𝘭𝘢𝘵𝘦 → then 𝘬𝘶𝘣𝘦𝘤𝘵𝘭 𝘢𝘱𝘱𝘭𝘺 -𝘧
+
+In other words:
+ • ArgoCD 𝗱𝗼𝗲𝘀𝗻’𝘁 𝗶𝗻𝘀𝘁𝗮𝗹𝗹 Helm charts
+ • It 𝗼𝗻𝗹𝘆 𝗮𝗽𝗽𝗹𝗶𝗲𝘀 the rendered Kubernetes manifests
+
+This design choice solves some problems, but also introduces important limitations.
+
+𝗪𝗵𝗮𝘁 𝗱𝗼𝗲𝘀 𝘁𝗵𝗶𝘀 𝗶𝗺𝗽𝗹𝗶𝗲𝘀 ?
+
+𝟭. 𝗛𝗲𝗹𝗺 𝗵𝗼𝗼𝗸𝘀 𝗮𝗿𝗲 𝗹𝗶𝗺𝗶𝘁𝗲𝗱
+Only ArgoCD-specific hooks are supported. Many native Helm hooks won’t work as expected.
+
+𝟮. 𝗡𝗼 𝗹𝗼𝗼𝗸𝘂𝗽 𝗳𝘂𝗻𝗰𝘁𝗶𝗼𝗻
+You can’t query the cluster state during rendering (e.g. checking if a Secret already exists).
+
+𝟯. 𝗚𝗲𝗻𝗲𝗿𝗮𝘁𝗲𝗱 𝘀𝗲𝗰𝗿𝗲𝘁𝘀 𝗰𝗮𝗻 𝗯𝗿𝗲𝗮𝗸 𝘁𝗵𝗶𝗻𝗴𝘀
+If your chart generates passwords using Go template functions, they will be re-generated on every sync. Result → the Kubernetes Secret changes but your database password doesn’t. 
+
+Congratulations 🎊, you just lost access to your database.
+
+𝗛𝗼𝘄 𝘁𝗼 𝗺𝗶𝘁𝗶𝗴𝗮𝘁𝗲 𝘁𝗵𝗶𝘀 ?
+
+There are ways to work around these issues:
+
+ • Use External Secrets (or similar tools) to manage secrets outside of Helm templates
+ • Avoid generating secrets inside charts
+ • Configure ignoreDifferences in ArgoCD to prevent secret drift when appropriate
+
+These are problems you generally don’t face with FluxCD, which uses the full Helm CLI (install, upgrade, uninstall) and manages real Helm releases.
+
+𝗠𝘆 𝘁𝗮𝗸𝗲
+
+For me, this is a trade-off I’ve learned to live with.
+In environments with many developers, users, clients..., ArgoCD’s UI is a strong requirement, and that alone can outweigh these limitations.
+
+I learned these limitations the hard way. Have you ever come across them?
