@@ -1,0 +1,21 @@
+R𝐞𝐚𝐥-𝐭𝐢𝐦𝐞 𝐊𝐮𝐛𝐞𝐫𝐧𝐞𝐭𝐞𝐬 𝐮𝐩𝐝𝐚𝐭𝐞𝐬 𝐰𝐢𝐭𝐡 𝐨𝐧𝐞 𝐬𝐢𝐦𝐩𝐥𝐞 𝐭𝐫𝐢𝐜𝐤
+
+When working with Kubernetes or even plain Linux, one of my favorite commands is watch.
+
+In Linux, you can use it to re-run a command every few seconds and see live updates:
+
+𝙬𝙖𝙩𝙘𝙝 -𝙣 𝟭 𝙠𝙪𝙗𝙚𝙘𝙩𝙡 𝙜𝙚𝙩 𝙥𝙤𝙙𝙨
+
+This lets you monitor changes in real time. For example, when pods are being created, terminated, or restarted.
+
+But did you know that kubectl also has a built-in --𝙬𝙖𝙩𝙘𝙝 flag?
+
+𝙠𝙪𝙗𝙚𝙘𝙩𝙡 𝙜𝙚𝙩 𝙥𝙤𝙙𝙨 --𝙬𝙖𝙩𝙘𝙝
+
+It does the same thing, but directly streams live changes from the API server without the need to re-run the command manually.
+
+I use this all the time when debugging deployments or observing how workloads behave during updates.
+
+Do you use other similar command for live monitoring and debugging ?
+
+Screen de la commande lancée dans un terminal

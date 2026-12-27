@@ -1,0 +1,34 @@
+𝗦𝘁𝗼𝗽 𝗨𝘀𝗶𝗻𝗴 𝗔𝗻𝘀𝗶𝗯𝗹𝗲 𝗳𝗼𝗿 𝗲𝘃𝗲𝗿𝘆𝘁𝗵𝗶𝗻𝗴
+
+Over the years, working with different teams, I’ve noticed a common pattern. Many still use Ansible playbooks to deploy applications and operators on OpenShift or Kubernetes clusters.
+
+It works but it came with a lot of drawbacks : 
+
+ • Imperative approach → actions executed in sequence, not state-driven
+ • Hard to detect drifts between what’s deployed and what’s expected
+ • Manual relaunches and dependency management
+ • Complex playbooks with tons of variables
+ • The infamous bastion host just to run playbooks
+
+𝗧𝗵𝗲 𝗯𝗲𝘀𝘁 𝗮𝗽𝗽𝗿𝗼𝗮𝗰𝗵 𝘁𝗼𝗱𝗮𝘆 𝗶𝘀 𝘂𝘀𝗶𝗻𝗴 𝗚𝗶𝘁𝗢𝗽𝘀 𝗮𝗻𝗱 𝗔𝗿𝗴𝗼𝗖𝗱 (𝗼𝗿 𝗙𝗹𝘂𝘅𝗖𝗗).
+
+With Git as the single source of truth, deployments become declarative and automated :
+
+ • ArgoCD continuously watches for changes in Git
+ • It ensures the real state of the cluster matches the desired one
+ • Any drift is automatically corrected (self-healing)
+ • Deployments are visible, traceable, and collaborative
+
+With Helm charts and values files, it's possible to replicate the role of Ansible inventories, managing configurations for different environments and clusters in a declarative way.
+
+𝗜𝘁’𝘀 𝗻𝗼𝘁 𝗮𝗯𝗼𝘂𝘁 𝗿𝗲𝗽𝗹𝗮𝗰𝗶𝗻𝗴 𝗔𝗻𝘀𝗶𝗯𝗹𝗲 𝗲𝘃𝗲𝗿𝘆𝘄𝗵𝗲𝗿𝗲
+
+It's about using the right tool for the right layer :
+
+ → 𝗔𝗻𝘀𝗶𝗯𝗹𝗲 for provisioning servers or setting up the Kubernetes Clusters themselve
+ → 𝗔𝗿𝗴𝗼𝗖𝗗 for everything that runs inside the clusters.
+
+How does your team handle deployments today ? Still with playbooks, or have you embraced GitOps?
+
+Schema expliquant comment ansible deploie sur plusieurs clusters
+Schema expliquant comment argo deploie sur plusieurs clusters

@@ -1,0 +1,23 @@
+𝗛𝗲𝗹𝗺 𝗲𝘁 𝗚𝗶𝘁𝗢𝗽𝘀 : 𝘂𝗻𝗲 𝘃𝗲𝗿𝘀𝗶𝗼𝗻 𝗱𝗲 𝗰𝗵𝗮𝗿𝘁 𝗱𝗼𝗶𝘁 𝗲𝘁𝗿𝗲 𝗶𝗺𝗺𝘂𝗮𝗯𝗹𝗲
+
+Lorsqu'on travaille avec Helm et ArgoCD, il est important que chaque modification du chart soit portée par une nouvelle version.
+
+𝗘𝘅𝗲𝗺𝗽𝗹𝗲
+
+  1. Je pousse mon chart en version 𝟷̲.̲𝟶̲.̲𝟶̲ sur ma registry
+  2. Je modifie mon application ArgoCD pour utiliser la version 𝟷̲.̲𝟶̲.̲𝟶̲ de mon chart
+  3. Argo déploie mon chart avec les values que je lui donne
+
+𝗤𝘂𝗲 𝘀𝗲 𝗽𝗮𝘀𝘀𝗲-𝘁-𝗶𝗹 𝘀𝗶 𝗷𝗲 𝗺𝗼𝗱𝗶𝗳𝗶𝗲 𝗰𝗲𝘁𝘁𝗲 𝗺𝗲𝗺𝗲 𝘃𝗲𝗿𝘀𝗶𝗼𝗻 ?
+
+Dans ce cas, si je fais une modification dans Git (exemple : ajout d'un ConfigMap) de mon chart et que je repousse la version 𝟷̲.̲𝟶̲.̲𝟶̲ sur ma registry, Argo ne prendra pas en compte cette nouvelle version. 
+Il a déjà la 𝟷̲.̲𝟶̲.̲𝟶̲ en cache et il n'a pas de mécanisme lui permettant d'aller chercher la version la plus récente d'une version de chart comme la 𝟷̲.̲𝟶̲.̲𝟶̲.
+
+𝗦𝗼𝗹𝘂𝘁𝗶𝗼𝗻
+
+Pour éviter cela, il faut pousser une nouvelle version pour chaque modification du chart.
+Il est possible d'utiliser des versions sémantiques comme 𝟷̲.̲𝟶̲.̲𝟶̲–̲𝚁̲𝙲̲𝟷̲ pour des tests, puis, une fois validé, de pousser la version 𝟷̲.̲𝟶̲.̲𝟶̲. Un exemple d'utilisation est présenté dans la doc d'ArgoCD en lien joint.
+
+𝗨𝗻𝗲 𝘃𝗲𝗿𝘀𝗶𝗼𝗻 𝗱𝗲 𝗰𝗵𝗮𝗿𝘁 𝗛𝗲𝗹𝗺 𝗱𝗼𝗶𝘁 𝗲𝘁𝗿𝗲 𝗶𝗺𝗺𝘂𝗮𝗯𝗹𝗲, 𝗲𝘁 𝗔𝗿𝗴𝗼𝗖𝗗 𝘀𝘂𝗶𝘁 𝗰𝗲 𝗽𝗼𝘀𝘁𝘂𝗹𝗮𝘁.
+
+https://argo-cd.readthedocs.io/en/stable/user-guide/tracking_strategies/

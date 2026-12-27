@@ -1,0 +1,37 @@
+𝐖𝐡𝐲 𝐌𝐲 𝐖𝐢𝐅𝐢 𝐃𝐫𝐢𝐯𝐞𝐫 𝐖𝐚𝐬𝐧'𝐭 𝐈𝐧𝐬𝐭𝐚𝐥𝐥𝐞𝐝 𝐛𝐲 𝐃𝐞𝐟𝐚𝐮𝐥𝐭
+
+My homelab Kubernetes cluster nodes run on WiFi. No switch, no wired connection to the router. So when I finished provisioning the first node and it couldn't reach the network, I assumed I had misconfigured Netplan.
+
+I hadn't. The package responsible for WiFi wasn't there at all.
+
+𝗪𝗵𝗮𝘁 𝗛𝗮𝗽𝗽𝗲𝗻𝗲𝗱
+
+Ubuntu Server 24.04 ships as a minimal image. It installs only what it considers essential, and it does not consider wpasupplicant essential. That's the package that handles WPA2 authentication. Without it, the system can scan for networks but cannot actually connect to one.
+
+The node booted fine. The Netplan config was in place. But there was nothing to act on it.
+
+𝗧𝗵𝗲 𝗪𝗼𝗿𝗸𝗮𝗿𝗼𝘂𝗻𝗱
+
+The fix is straightforward but manual:
+1. Plug in an Ethernet cable during installation so the installer has a network connection
+2. Add wpasupplicant to the packages list in the user-data file. The installer downloads and installs it over Ethernet. 
+
+After reboot, WiFi works.
+
+It only happens once per node. One cable moved between machines. Acceptable.
+
+𝗪𝗵𝗮𝘁 𝗜𝘁 𝗧𝗲𝗮𝗰𝗵𝗲𝘀
+
+Minimal server images are genuinely minimal. They strip out everything that isn't strictly necessary for a server to boot and accept SSH connections. WiFi support is considered optional because in a real datacenter, it is.
+
+The assumption baked into Ubuntu Server is that your network is wired. That assumption is reasonable for production. It is annoying for a homelab running on three laptops with no switch.
+
+Once you know this, the fix is simple: declare dependencies explicitly. Don't assume a package exists because it existed on the last machine you configured. Treat each fresh install as a clean slate and be explicit about what you need.
+
+That habit transfers well beyond homelab work.
+
+---
+
+[Read the full article here](https://lnkd.in/dp7gAD8a)
+
+Homelab - 4 / 4

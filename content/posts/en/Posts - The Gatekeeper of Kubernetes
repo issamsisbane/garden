@@ -1,0 +1,37 @@
+𝐓𝐡𝐞 𝐆𝐚𝐭𝐞𝐤𝐞𝐞𝐩𝐞𝐫 𝐨𝐟 𝐊𝐮𝐛𝐞𝐫𝐧𝐞𝐭𝐞𝐬 ! 🚪
+
+When the kube-apiserver receives a request, it doesn’t directly send it to other components.
+
+Before that, the request must go through two important steps:
+
+𝗔𝘂𝘁𝗵𝗲𝗻𝘁𝗶𝗰𝗮𝘁𝗶𝗼𝗻 → 𝘞𝘩𝘰 𝘪𝘴 𝘮𝘢𝘬𝘪𝘯𝘨 𝘵𝘩𝘦 𝘳𝘦𝘲𝘶𝘦𝘴𝘵?
+
+𝗔𝘂𝘁𝗵𝗼𝗿𝗶𝘇𝗮𝘁𝗶𝗼𝗻 → 𝘐𝘴 𝘵𝘩𝘪𝘴 𝘶𝘴𝘦𝘳 𝘢𝘭𝘭𝘰𝘸𝘦𝘥 𝘵𝘰 𝘥𝘰 𝘸𝘩𝘢𝘵 𝘵𝘩𝘦𝘺’𝘳𝘦 𝘢𝘴𝘬𝘪𝘯𝘨?
+
+Once the request is authenticated and authorized, it can still be intercepted by Admission Controllers and this is where the real magic happens.
+
+𝗪𝗵𝗮𝘁 𝗮𝗿𝗲 𝗔𝗱𝗺𝗶𝘀𝘀𝗶𝗼𝗻 𝗖𝗼𝗻𝘁𝗿𝗼𝗹𝗹𝗲𝗿𝘀 ?
+
+Admission Controllers are plugins that can validate, modify, or both validate and modify requests before they are persisted in etcd.
+
+𝗘𝘅𝗮𝗺𝗽𝗹𝗲𝘀 :
+
+Validation: Check that a Pod’s image comes from an approved registry.
+
+Mutation: If you don’t specify a namespace for a Pod, an Admission Controller can automatically set it to default before the request continues.
+
+
+This is a core feature of Kubernetes. It allows you to customize the cluster’s behavior to fit your organization’s rules and policies.
+
+𝗖𝘂𝘀𝘁𝗼𝗺 & 𝗲𝘅𝘁𝗲𝗿𝗻𝗮𝗹 𝗔𝗱𝗺𝗶𝘀𝘀𝗶𝗼𝗻 𝗖𝗼𝗻𝘁𝗿𝗼𝗹𝗹𝗲𝗿𝘀
+
+You can write your own Admission Controller — either as an external webhook or as one running inside the cluster as a Pod.
+
+But you don’t always have to start from scratch.
+There are great existing tools like Kyverno, which let you define and enforce policies for your resources using simple Kubernetes manifest files.
+
+𝗪𝗵𝗮𝘁 𝗮𝗯𝗼𝘂𝘁 𝘆𝗼𝘂 ?
+
+Have you ever used or built an admission controller in your clusters ?
+
+https://lnkd.in/eJ2U9uvs
